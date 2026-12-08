@@ -7,8 +7,8 @@ const productos = defineCollection({
   loader: glob({
     pattern: "**/*.md",
     base: "./src/content/productos",
-    // El id es el nombre del archivo (sin subcarpeta) para que las URLs sigan
-    // siendo /productos/<slug>, también para los de src/content/productos/vexin.
+    // El id es el nombre del archivo (sin subcarpeta): las fichas se ordenan en
+    // carpetas por marca, pero la URL sigue siendo /productos/<slug>.
     generateId: ({ entry }) =>
       entry.replace(/^.*\//, "").replace(/\.md$/, ""),
   }),
@@ -35,6 +35,9 @@ const productos = defineCollection({
       )
       .default([]),
     sku: z.string().optional(),
+    // Números de parte de las configuraciones agrupadas en esta ficha
+    // (resolución, conectividad, medidas…). Se muestran y se pueden buscar.
+    numerosDeParte: z.array(z.string()).default([]),
     disponible: z.boolean().default(true),
     destacado: z.boolean().default(false),
     nuevo: z.boolean().default(false),

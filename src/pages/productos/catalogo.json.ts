@@ -6,7 +6,7 @@ import {
 } from "../../components/productos/catalog-data";
 
 // Se genera una sola vez en el build y se sirve como archivo estático (CDN +
-// compresión), en lugar de serializar ~9,300 productos dentro del HTML.
+// compresión), en lugar de serializar todo el catálogo dentro del HTML.
 export const prerender = true;
 
 export const GET: APIRoute = async () => {

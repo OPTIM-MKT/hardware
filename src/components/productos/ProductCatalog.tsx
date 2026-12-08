@@ -30,8 +30,8 @@ export interface CatalogProduct {
   nuevo: boolean;
   sku?: string;
   tags: string[];
-  /** true = viene del catálogo extendido (src/content/productos/vexin). */
-  extendido: boolean;
+  /** Números de parte de las variantes agrupadas en la ficha (para buscar). */
+  numerosDeParte: string[];
 }
 
 interface Props {
@@ -45,7 +45,6 @@ interface Props {
 }
 
 type SortKey = "relevancia" | "nombre" | "nuevo" | "destacado";
-type CatalogoKey = "all" | "seleccion" | "extendido";
 type LoadStatus = "loading" | "ready" | "error";
 
 interface Filters {
@@ -54,7 +53,6 @@ interface Filters {
   categoria: string;
   subcategoria: string;
   seccion: string;
-  catalogo: CatalogoKey;
   soloDisponibles: boolean;
   sort: SortKey;
 }
@@ -65,17 +63,11 @@ const DEFAULT_FILTERS: Filters = {
   categoria: "all",
   subcategoria: "all",
   seccion: "all",
-  catalogo: "all",
   soloDisponibles: false,
   sort: "relevancia",
 };
 
 const SORT_KEYS: SortKey[] = ["relevancia", "nombre", "nuevo", "destacado"];
-const CATALOGO_OPTIONS: { value: CatalogoKey; label: string }[] = [
-  { value: "all", label: "Todo el catálogo" },
-  { value: "seleccion", label: "Selección Hard-Ware" },
-  { value: "extendido", label: "Catálogo extendido" },
-];
 
 // Parámetros de URL: permiten compartir una búsqueda y que "atrás" desde la
 // ficha de un producto regrese a la misma página y filtros.
@@ -85,7 +77,6 @@ const PARAM = {
   categoria: "categoria",
   subcategoria: "sub",
   seccion: SECTION_QUERY_PARAM,
-  catalogo: "catalogo",
   soloDisponibles: "disponibles",
   sort: "orden",
   page: "pagina",
@@ -111,7 +102,6 @@ function readUrlState(): { filters: Filters; page: number } {
 
   const seccion = get(PARAM.seccion);
   const sort = get(PARAM.sort) as SortKey | undefined;
-  const catalogo = get(PARAM.catalogo) as CatalogoKey | undefined;
   const page = Number(get(PARAM.page));
 
   return {
@@ -123,10 +113,6 @@ function readUrlState(): { filters: Filters; page: number } {
       seccion:
         seccion && PRODUCT_SECTIONS.some((s) => s.id === seccion)
           ? seccion
-          : "all",
-      catalogo:
-        catalogo && CATALOGO_OPTIONS.some((o) => o.value === catalogo)
-          ? catalogo
           : "all",
       soloDisponibles: get(PARAM.soloDisponibles) === "1",
       sort: sort && SORT_KEYS.includes(sort) ? sort : "relevancia",
@@ -143,7 +129,6 @@ function writeUrlState(filters: Filters, page: number) {
   if (filters.subcategoria !== "all")
     params.set(PARAM.subcategoria, filters.subcategoria);
   if (filters.seccion !== "all") params.set(PARAM.seccion, filters.seccion);
-  if (filters.catalogo !== "all") params.set(PARAM.catalogo, filters.catalogo);
   if (filters.soloDisponibles) params.set(PARAM.soloDisponibles, "1");
   if (filters.sort !== "relevancia") params.set(PARAM.sort, filters.sort);
   if (page > 1) params.set(PARAM.page, String(page));
@@ -238,6 +223,7 @@ export default function ProductCatalog({
             p.subcategoria ?? "",
             p.descripcion,
             p.sku ?? "",
+            ...p.numerosDeParte,
             ...p.tags,
           ].join(" "),
         ),
@@ -251,14 +237,12 @@ export default function ProductCatalog({
   // todos los filtros excepto el suyo, para que las cifras sean honestas).
   const { filtered, counts } = useMemo(() => {
     const tokens = fold(deferredQuery).split(/\s+/).filter(Boolean);
-    const { marca, categoria, subcategoria, seccion, catalogo, soloDisponibles } =
-      filters;
+    const { marca, categoria, subcategoria, seccion, soloDisponibles } = filters;
     const result: CatalogProduct[] = [];
     const counts = {
       marca: new Map() as Counts,
       categoria: new Map() as Counts,
       subcategoria: new Map() as Counts,
-      catalogo: new Map() as Counts,
     };
 
     products.forEach((p, i) => {
@@ -272,18 +256,11 @@ export default function ProductCatalog({
       const okMarca = marca === "all" || p.marca === marca;
       const okCategoria = categoria === "all" || p.categoria === categoria;
       const okSub = subcategoria === "all" || p.subcategoria === subcategoria;
-      const okCatalogo =
-        catalogo === "all" ||
-        (catalogo === "extendido" ? p.extendido : !p.extendido);
+      if (okCategoria && okSub) bump(counts.marca, p.marca);
+      if (okMarca) bump(counts.categoria, p.categoria);
+      if (okMarca && okCategoria) bump(counts.subcategoria, p.subcategoria);
 
-      if (okCategoria && okSub && okCatalogo) bump(counts.marca, p.marca);
-      if (okMarca && okCatalogo) bump(counts.categoria, p.categoria);
-      if (okMarca && okCategoria && okCatalogo)
-        bump(counts.subcategoria, p.subcategoria);
-      if (okMarca && okCategoria && okSub)
-        bump(counts.catalogo, p.extendido ? "extendido" : "seleccion");
-
-      if (okMarca && okCategoria && okSub && okCatalogo) result.push(p);
+      if (okMarca && okCategoria && okSub) result.push(p);
     });
 
     // El JSON ya llega ordenado por relevancia; los demás órdenes son estables.
@@ -327,7 +304,6 @@ export default function ProductCatalog({
     filters.categoria !== "all" ||
     filters.subcategoria !== "all" ||
     filters.seccion !== "all" ||
-    filters.catalogo !== "all" ||
     filters.soloDisponibles;
 
   // Mientras llega el JSON, solo la vista por defecto es fiel (es el SSR);
@@ -353,11 +329,6 @@ export default function ProductCatalog({
     activeChips.push({
       label: seccionTitle,
       clear: () => updateFilters({ seccion: "all" }),
-    });
-  if (filters.catalogo !== "all")
-    activeChips.push({
-      label: CATALOGO_OPTIONS.find((o) => o.value === filters.catalogo)!.label,
-      clear: () => updateFilters({ catalogo: "all" }),
     });
   if (filters.marca !== "all")
     activeChips.push({
@@ -685,14 +656,8 @@ function FiltersPanel({
     marca: Counts;
     categoria: Counts;
     subcategoria: Counts;
-    catalogo: Counts;
   } | null;
 }) {
-  const catalogoTotal = counts
-    ? (counts.catalogo.get("seleccion") ?? 0) +
-      (counts.catalogo.get("extendido") ?? 0)
-    : undefined;
-
   return (
     <div className="flex flex-col gap-6">
       <div>
@@ -729,21 +694,6 @@ function FiltersPanel({
           </svg>
         </div>
       </div>
-
-      <FilterGroup
-        label="Catálogo"
-        name="catalogo"
-        value={filters.catalogo}
-        onChange={(v) => onChange({ catalogo: v as CatalogoKey })}
-        allLabel={CATALOGO_OPTIONS[0].label}
-        allCount={catalogoTotal}
-        options={CATALOGO_OPTIONS.slice(1).map((o) => ({
-          value: o.value,
-          label: o.label,
-          count: counts?.catalogo.get(o.value),
-        }))}
-        counted={Boolean(counts)}
-      />
 
       <FilterGroup
         label="Marca"

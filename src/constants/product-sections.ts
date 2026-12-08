@@ -124,8 +124,3 @@ export function resolveSectionId(product: {
   }
   return PRODUCT_SECTIONS.find((s) => s.categorias.includes(categoria))?.id;
 }
-
-/** Productos importados del catálogo de Vexin (src/content/productos/vexin). */
-export const EXTENDED_CATALOG_PREFIX = "vexin-";
-export const isExtendedCatalog = (id: string) =>
-  id.startsWith(EXTENDED_CATALOG_PREFIX);

@@ -1,30 +1,39 @@
 ---
-nombre: "CadMouse Compact"
-marca: "3Dconnexion"
-descripcion: "Ratón compacto con cable diseñado específicamente para profesionales del diseño y la ingeniería."
-descripcionLarga: "El CadMouse Compact ofrece un rendimiento de nivel profesional en un formato reducido. Cuenta con un botón central dedicado, rueda de desplazamiento inteligente y un sensor óptico de alta precisión ideal para el trabajo continuo en entornos CAD."
-imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8nm15A4d_seNTXjdnH0mJUNexzCm04tHwUA&s"
-categoria: "Ratones CAD"
+nombre: CadMouse Compact
+marca: 3Dconnexion
+descripcion: Ratón CAD cableado y compacto con sensor óptico de 7.200 DPI y sondeo de hasta 1.000 Hz.
+descripcionLarga: CadMouse Compact lleva las funciones del ratón CAD de 3Dconnexion a un formato cableado de tamaño reducido. Su sensor óptico de alta resolución de 7.200 DPI y su tasa de sondeo de hasta 1.000 Hz aseguran precisión en el trabajo diario. Requiere el controlador 3DxWare para aprovechar todas sus funciones.
+imagen: /images/productos/3dconnexion/cadmouse-compact.webp
+galeria: []
+categoria: Ratones CAD
+subcategoria: CadMouse
 tags:
-  - "ratón"
-  - "compacto"
-  - "cable"
-  - "cad"
+  - cadmouse
+  - raton cad
+  - cableado
+  - compacto
 caracteristicas:
-  - "Botón central de ratón dedicado"
-  - "Diseño compacto y ergonómico"
-  - "Smart Mouse Wheel 2"
-  - "Pies de PTFE para deslizamiento suave"
-  - "Sensor óptico de alta resolución"
+  - Botón central dedicado
+  - Sensor óptico de 7.200 DPI
+  - Sondeo de hasta 1.000 Hz
+  - Formato compacto
+  - Conexión por cable USB
 especificaciones:
-  - label: "Sensor"
-    value: "Óptico 7200 DPI"
-  - label: "Conectividad"
-    value: "Cable USB"
-  - label: "Botones"
-    value: "5 botones programables"
-sku: "3DX-700081"
+  - label: Conectividad
+    value: Cableada (USB)
+  - label: Resolución
+    value: 7.200 DPI
+  - label: Tasa de sondeo
+    value: Hasta 1.000 Hz
+  - label: Dimensiones
+    value: 115 × 71 × 41 mm
+  - label: Peso
+    value: 96 g
+sku: 3DX-700081
 disponible: true
 destacado: false
 nuevo: false
+seccion: diseno-cad
 ---
+
+<!-- Fuente oficial: https://3dconnexion.com/us/product/cadmouse-compact/ -->

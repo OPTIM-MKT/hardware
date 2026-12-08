@@ -1,29 +1,40 @@
 ---
-nombre: "CadMouse Pro Wireless"
-marca: "3Dconnexion"
-descripcion: "El ratón ergonómico inalámbrico de tamaño completo premium para profesionales de CAD."
-descripcionLarga: "Construido para soportar largas horas de trabajo diario, el CadMouse Pro Wireless combina una ergonomía excepcional con total libertad inalámbrica. Cuenta con triple conectividad, botones altamente duraderos y un sensor láser de alta precisión."
-imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRq1d8ACp39-BEchhsEFNeHtQW5csuDpV-vjw&s"
-categoria: "Ratones CAD"
+nombre: CadMouse Pro Wireless
+marca: 3Dconnexion
+descripcion: Ratón ergonómico inalámbrico para CAD con botón central dedicado, sensor de 7.200 DPI y batería de hasta 2 meses.
+descripcionLarga: CadMouse Pro Wireless está diseñado específicamente para el trabajo en aplicaciones CAD, con un botón central dedicado y forma ergonómica para uso prolongado. Se conecta por Bluetooth, por el Universal Receiver (hasta cinco dispositivos inalámbricos 3Dconnexion con un solo receptor) o por cable. Sus botones principales están probados para 50 millones de clics.
+imagen: /images/productos/3dconnexion/cadmouse-pro-wireless.webp
+galeria: []
+categoria: Ratones CAD
+subcategoria: CadMouse
 tags:
-  - "ratón"
-  - "inalámbrico"
-  - "pro"
-  - "ergonómico"
+  - cadmouse
+  - raton cad
+  - inalambrico
+  - ergonomico
 caracteristicas:
-  - "Ergonomía avanzada de tamaño completo"
-  - "Batería de polímero de litio (hasta 3 meses de uso)"
-  - "Conexión Inalámbrica, Bluetooth y USB"
-  - "Interruptores de alta durabilidad"
+  - Botón central dedicado
+  - Sensor óptico de 7.200 DPI
+  - Batería de hasta 2 meses de uso
+  - Botones principales con vida útil de 50 millones de clics
+  - Conexión Bluetooth, Universal Receiver o cable
+  - Incluye estuche de transporte
 especificaciones:
-  - label: "Sensor"
-    value: "Óptico 7200 DPI"
-  - label: "Autonomía"
-    value: "Hasta 3 meses"
-  - label: "Peso"
-    value: "140g"
-sku: "3DX-700078"
+  - label: Conectividad
+    value: Bluetooth, 2,4 GHz (Universal Receiver), USB
+  - label: Resolución
+    value: 7.200 DPI
+  - label: Batería
+    value: Hasta 2 meses de uso
+  - label: Dimensiones
+    value: 126 × 74 × 44 mm
+  - label: Peso
+    value: 140 g
+sku: 3DX-700116
 disponible: true
 destacado: true
 nuevo: false
+seccion: diseno-cad
 ---
+
+<!-- Fuente oficial: https://3dconnexion.com/us/product/cadmouse-pro-wireless/ -->

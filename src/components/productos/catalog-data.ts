@@ -1,8 +1,5 @@
 import type { CollectionEntry } from "astro:content";
-import {
-  isExtendedCatalog,
-  resolveSectionId,
-} from "../../constants/product-sections";
+import { resolveSectionId } from "../../constants/product-sections";
 import type { CatalogProduct } from "./ProductCatalog";
 
 /** Productos por página en /productos. */
@@ -24,7 +21,6 @@ export function toCatalogProduct({
   id,
   data,
 }: CollectionEntry<"productos">): CatalogProduct {
-  const extendido = isExtendedCatalog(id);
   return {
     slug: id,
     nombre: data.nombre,
@@ -32,30 +28,25 @@ export function toCatalogProduct({
     categoria: data.categoria,
     subcategoria: data.subcategoria,
     seccion: resolveSectionId(data),
-    // En el catálogo extendido `descripcion` repite el nombre + número de
-    // parte; la descripción larga es la que aporta información.
-    descripcion: resumen(
-      extendido ? (data.descripcionLarga ?? data.descripcion) : data.descripcion,
-    ),
+    descripcion: resumen(data.descripcion),
     imagen: data.imagen,
     disponible: data.disponible,
     destacado: data.destacado,
     nuevo: data.nuevo,
     sku: data.sku,
     tags: data.tags,
-    extendido,
+    numerosDeParte: data.numerosDeParte,
   };
 }
 
 /**
- * Orden "Relevancia": destacados y nuevos, luego la selección curada de
- * Hard-Ware, lo disponible y lo que tiene foto; al final, alfabético.
+ * Orden "Relevancia": destacados y nuevos, luego lo disponible y lo que
+ * tiene foto; al final, alfabético.
  */
 export function compareRelevance(a: CatalogProduct, b: CatalogProduct) {
   return (
     Number(b.destacado) - Number(a.destacado) ||
     Number(b.nuevo) - Number(a.nuevo) ||
-    Number(a.extendido) - Number(b.extendido) ||
     Number(b.disponible) - Number(a.disponible) ||
     Number(Boolean(b.imagen)) - Number(Boolean(a.imagen)) ||
     a.nombre.localeCompare(b.nombre, "es")

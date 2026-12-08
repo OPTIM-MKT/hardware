@@ -1,29 +1,35 @@
 ---
-nombre: "CadMouse Pro"
-marca: "3Dconnexion"
-descripcion: "Ratón ergonómico de tamaño completo con cable, diseñado para el confort extremo en largas sesiones de CAD."
-descripcionLarga: "El CadMouse Pro es el ratón de escritorio definitivo para ingenieros y diseñadores. Su diseño ergonómico de tamaño completo previene la fatiga muscular, mientras que su botón central dedicado y sensor de alta precisión garantizan un flujo de trabajo impecable."
-imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQi2QS4zNvPHLQVv7aWKfIcg9o4aPOop4_TQ&s"
-categoria: "Ratones CAD"
+nombre: CadMouse Pro
+marca: 3Dconnexion
+descripcion: Ratón cableado para CAD con botón central dedicado, sensor de 7.200 DPI y tasa de sondeo de 1.000 Hz.
+descripcionLarga: CadMouse Pro es el ratón cableado de 3Dconnexion diseñado para profesionales CAD. Su botón central dedicado y su forma ergonómica facilitan las tareas de selección, desplazamiento y zoom. El sensor óptico de 7.200 DPI con sondeo de 1.000 Hz ofrece una respuesta precisa.
+imagen: /images/productos/3dconnexion/cadmouse-pro.webp
+galeria: []
+categoria: Ratones CAD
+subcategoria: CadMouse
 tags:
-  - "ratón"
-  - "pro"
-  - "ergonómico"
-  - "cable"
+  - cadmouse
+  - raton cad
+  - cableado
+  - ergonomico
 caracteristicas:
-  - "Diseño ergonómico de tamaño completo"
-  - "Botón central dedicado para CAD"
-  - "Rueda de desplazamiento inteligente (Smart Scroll)"
-  - "Durabilidad extrema (más de 50 millones de clics)"
+  - Botón central dedicado
+  - Sensor óptico de 7.200 DPI
+  - Tasa de sondeo de 1.000 Hz
+  - Diseño ergonómico para uso prolongado
+  - Conexión por cable USB
 especificaciones:
-  - label: "Sensor"
-    value: "Óptico 7200 DPI"
-  - label: "Conectividad"
-    value: "Cable USB"
-  - label: "Ergonomía"
-    value: "Para diestros"
-sku: "3DX-700080"
+  - label: Conectividad
+    value: Cableada (USB)
+  - label: Resolución
+    value: 7.200 DPI
+  - label: Tasa de sondeo
+    value: 1.000 Hz
+sku: 3DX-700080
 disponible: true
 destacado: true
 nuevo: false
+seccion: diseno-cad
 ---
+
+<!-- Fuente oficial: https://3dconnexion.com/us/product/cadmouse-pro/ -->

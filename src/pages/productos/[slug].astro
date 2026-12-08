@@ -15,8 +15,7 @@ type Producto = CollectionEntry<"productos">;
 export async function getStaticPaths() {
   // getStaticPaths corre aislado del resto del frontmatter: la constante va aquí.
   const RELATED_LIMIT = 4;
-  // Con ~9,300 productos, agrupar una sola vez evita recorrer todo el catálogo
-  // por cada página generada.
+  // Agrupar una sola vez evita recorrer todo el catálogo por cada página generada.
   const productos = (await getCollection("productos")).sort(
     (a, b) =>
       Number(Boolean(b.data.imagen)) - Number(Boolean(a.data.imagen)) ||
@@ -69,6 +68,13 @@ const { product, related } = Astro.props as {
 };
 const { Content } = await render(product);
 const { data } = product;
+// Sin texto en el cuerpo (sólo comentarios de fuente) no se pinta el artículo.
+const hasBody =
+  (product.body ?? "").replace(/<!--[\s\S]*?-->/g, "").trim().length > 0;
+// Imagen principal + galería (las variantes agrupadas aportan sus propias fotos).
+const gallery = data.imagen
+  ? [...new Set([data.imagen, ...data.galeria])]
+  : [];
 
 const recommended: RelatedProduct[] = related.map((p) => ({
   slug: p.id,
@@ -113,7 +119,8 @@ const cartProduct = {
                 <img
                   src={data.imagen}
                   alt={data.nombre}
-                  class="w-full h-full object-contain p-8"
+                  data-gallery-main
+                  class="w-full h-full object-contain p-8 transition-opacity duration-200 motion-reduce:transition-none"
                 />
               ) : (
                 <div class="w-full h-full flex flex-col items-center justify-center gap-3 text-muted">
@@ -152,6 +159,33 @@ const cartProduct = {
               }
             </div>
           </div>
+          {
+            gallery.length > 1 && (
+              <div
+                class="flex gap-2 p-3 overflow-x-auto border-t border-line"
+                role="group"
+                aria-label="Imágenes del producto"
+                data-gallery
+              >
+                {gallery.map((src, i) => (
+                  <button
+                    type="button"
+                    data-gallery-thumb={src}
+                    aria-pressed={i === 0 ? "true" : "false"}
+                    aria-label={`Ver imagen ${i + 1} de ${gallery.length}`}
+                    class="shrink-0 w-16 h-16 rounded-xl bg-white border-2 border-transparent aria-pressed:border-primary dark:aria-pressed:border-accent active:scale-95 transition-transform duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none"
+                  >
+                    <img
+                      src={src}
+                      alt=""
+                      loading="lazy"
+                      class="w-full h-full object-contain p-1.5"
+                    />
+                  </button>
+                ))}
+              </div>
+            )
+          }
         </div>
 
         <div class="flex flex-col gap-5">
@@ -229,6 +263,33 @@ const cartProduct = {
     </div>
   </section>
 
+  <script>
+    // Cambia la imagen principal al elegir una miniatura (respuesta inmediata).
+    document.querySelectorAll<HTMLElement>("[data-gallery]").forEach((group) => {
+      const main = document.querySelector<HTMLImageElement>("[data-gallery-main]");
+      if (!main) return;
+      group.addEventListener("pointerdown", (e) => select(e.target));
+      group.addEventListener("click", (e) => select(e.target));
+      function select(target: EventTarget | null) {
+        const thumb = (target as HTMLElement | null)?.closest<HTMLButtonElement>(
+          "[data-gallery-thumb]",
+        );
+        const src = thumb?.dataset.galleryThumb;
+        if (!thumb || !src || main!.getAttribute("src") === src) return;
+        group
+          .querySelectorAll("[data-gallery-thumb]")
+          .forEach((b) => b.setAttribute("aria-pressed", String(b === thumb)));
+        main!.style.opacity = "0";
+        const next = new Image();
+        next.onload = () => {
+          main!.src = src;
+          main!.style.opacity = "1";
+        };
+        next.src = src;
+      }
+    });
+  </script>
+
   {
     data.especificaciones.length > 0 && (
       <section class="section-padding bg-slate-50 dark:bg-slate-950">
@@ -253,9 +314,50 @@ const cartProduct = {
     )
   }
 
-  <article class="container-lg my-16 prose prose-slate dark:prose-invert max-w-3xl">
-    <Content />
-  </article>
+  {
+    data.numerosDeParte.length > 0 && (
+      <section class="container-lg pt-12">
+        <details class="bento-card p-0 overflow-hidden group">
+          <summary class="flex items-center justify-between gap-4 p-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary">
+            <span>
+              <span class="block text-lg font-bold text-ink dark:text-white">
+                Configuraciones disponibles
+              </span>
+              <span class="block text-sm text-muted">
+                {data.numerosDeParte.length} números de parte · indícanos el que
+                necesitas al cotizar
+              </span>
+            </span>
+            <svg
+              class="w-5 h-5 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+              fill="none"
+              stroke="currentColor"
+              stroke-width={2}
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+            </svg>
+          </summary>
+          <ul class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 p-5 pt-0 list-none m-0">
+            {data.numerosDeParte.map((np) => (
+              <li class="font-mono text-xs text-ink dark:text-white bg-slate-50 dark:bg-slate-900 rounded-lg px-3 py-2 select-all break-all">
+                {np}
+              </li>
+            ))}
+          </ul>
+        </details>
+      </section>
+    )
+  }
+
+  {
+    hasBody && (
+      <article class="container-lg my-16 prose prose-slate dark:prose-invert max-w-3xl">
+        <Content />
+      </article>
+    )
+  }
 
   <RelatedProducts products={recommended} client:visible />
 

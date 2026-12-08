@@ -1,29 +1,31 @@
 ---
-nombre: "Universal Receiver"
-marca: "3Dconnexion"
-descripcion: "Receptor USB que permite conectar hasta cinco dispositivos inalámbricos 3Dconnexion de forma simultánea."
-descripcionLarga: "El 3Dconnexion Universal Receiver permite una conexión fiable a 2.4 GHz para emparejar fácilmente tus ratones SpaceMouse y CadMouse inalámbricos en un solo puerto USB, reduciendo el desorden de cables en tu estación de trabajo."
-imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVf-dW1lPT5zhZT-aAcT7KZUdM37WEwId8CQ&s"
-categoria: "Accesorios"
-seccion: "diseno-cad"
+nombre: Universal Receiver
+marca: 3Dconnexion
+descripcion: Receptor USB diminuto que conecta hasta cinco productos inalámbricos 3Dconnexion con un solo receptor.
+descripcionLarga: El Universal Receiver de 3Dconnexion permite conectar hasta cinco productos inalámbricos de la marca, como ratones SpaceMouse y CadMouse, mediante un único receptor USB de tamaño reducido. Es ideal para reponer un receptor o simplificar la conexión de varios dispositivos en un mismo equipo.
+galeria: []
+categoria: Accesorios
+subcategoria: Receptores
 tags:
-  - "receptor"
-  - "usb"
-  - "inalámbrico"
+  - receptor
+  - usb
+  - inalambrico
+  - accesorio
 caracteristicas:
-  - "Conecta hasta 5 dispositivos 3Dconnexion"
-  - "Tecnología inalámbrica a 2.4 GHz"
-  - "Tamaño nano súper compacto"
-  - "Emparejamiento sencillo vía software"
+  - Conecta hasta 5 dispositivos inalámbricos 3Dconnexion
+  - Receptor USB de tamaño reducido
+  - Compatible con las líneas SpaceMouse y CadMouse inalámbricas
 especificaciones:
-  - label: "Conectividad"
-    value: "USB Tipo A"
-  - label: "Frecuencia"
-    value: "2.4 GHz"
-  - label: "Compatibilidad"
-    value: "Dispositivos Wireless 3Dconnexion"
-sku: "3DX-700069"
+  - label: Conectividad
+    value: USB, 2,4 GHz
+  - label: Dispositivos admitidos
+    value: Hasta 5 productos inalámbricos 3Dconnexion
+sku: 3DX-700069
 disponible: true
 destacado: false
 nuevo: false
+seccion: diseno-cad
+imagen: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVf-dW1lPT5zhZT-aAcT7KZUdM37WEwId8CQ&s
 ---
+
+<!-- Fuente oficial: https://3dconnexion.com/us/product/universal-receiver/ -->

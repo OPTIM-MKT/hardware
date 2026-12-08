@@ -1,29 +1,33 @@
 ---
-nombre: "SpaceMouse Wireless Kit 2"
-marca: "3Dconnexion"
-descripcion: "Kit completo de diseño inalámbrico que incluye el SpaceMouse Wireless y el CadMouse Compact Wireless."
-descripcionLarga: "La solución inalámbrica definitiva para profesionales CAD. Este kit combina la navegación 3D inmersiva del SpaceMouse Wireless con la precisión del CadMouse Compact Wireless, incluyendo además el Universal Receiver y una alfombrilla a medida."
-imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdkoMB4DnjEnV1JncijkjdQtSX_yYwNMV-0Q&s"
-categoria: "Kits"
+nombre: SpaceMouse Wireless Kit 2
+marca: 3Dconnexion
+descripcion: Kit móvil con SpaceMouse Wireless (Bluetooth Edition), CadMouse Compact Wireless, CadMouse Pad Compact y Universal Receiver.
+descripcionLarga: SpaceMouse Wireless Kit 2 reúne una solución inalámbrica completa para trabajar en CAD en cualquier lugar. Incluye SpaceMouse Wireless (Bluetooth Edition) y CadMouse Compact Wireless, cada uno con su estuche, además de la CadMouse Pad Compact, el Universal Receiver y un cable USB-C. Los dispositivos funcionan por Bluetooth o Universal Receiver, y por cable se cargan mientras se usan.
+imagen: /images/productos/3dconnexion/spacemouse-wireless-kit-2.webp
+galeria: []
+categoria: Kits
 tags:
-  - "kit"
-  - "cad"
-  - "inalámbrico"
-  - "profesional"
+  - kit
+  - spacemouse
+  - cadmouse
+  - inalambrico
+  - movilidad
 caracteristicas:
-  - "Incluye SpaceMouse Wireless y CadMouse Compact Wireless"
-  - "Incluye alfombrilla CadMouse Pad Compact"
-  - "Incluye Universal Receiver"
-  - "Libertad total sin cables para diseño 3D"
+  - Incluye SpaceMouse Wireless (Bluetooth Edition) con estuche
+  - Incluye CadMouse Compact Wireless con estuche
+  - Incluye alfombrilla CadMouse Pad Compact
+  - Universal Receiver y cable USB-C
+  - Carga mientras se usa por cable
 especificaciones:
-  - label: "Tipo"
-    value: "Kit Inalámbrico CAD"
-  - label: "Conectividad"
-    value: "Receptor Universal / Bluetooth / USB"
-  - label: "Estuches"
-    value: "Incluye estuches de transporte"
-sku: "3DX-700084"
+  - label: Contenido
+    value: SpaceMouse Wireless (Bluetooth Edition), CadMouse Compact Wireless, 2 estuches, CadMouse Pad Compact, Universal Receiver, cable USB-C
+  - label: Conectividad
+    value: Bluetooth, 2,4 GHz (Universal Receiver), cable USB-C
+sku: 3DX-700136
 disponible: true
 destacado: true
 nuevo: false
+seccion: diseno-cad
 ---
+
+<!-- Fuente oficial: https://3dconnexion.com/us/product/spacemouse-wireless-kit-2/ -->

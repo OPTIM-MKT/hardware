@@ -3,7 +3,7 @@ nombre: "Terminal Móvil Zebra TC57x"
 marca: "Zebra"
 descripcion: "Terminal de mano Android de uso rudo para operaciones de almacén, manufactura y logística con lector 2D integrado."
 descripcionLarga: 'El Zebra TC57x combina la robustez industrial con la interfaz intuitiva de Android Enterprise. Certificado IP67, pantalla de 5" Full HD con guantes, lector SE4750 de largo alcance y batería de 4300 mAh intercambiable en caliente.'
-imagen: "https://www.zebra.com/content/dam/zebra_dam/global/zcom-web-production/web-production-photography/web001/tc5x-series-mobile-computers-front-tc57x-3x2-3600.jpg"
+imagen: "/images/productos/zebra/tc57x.jpg"
 categoria: "Terminales Móviles"
 tags:
   - "android"

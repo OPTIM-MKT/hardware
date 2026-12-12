@@ -4,8 +4,7 @@ import CartButton from "./cart/CartButton";
 import LogoC from "@/components/shared/LogoC.astro";
 
 const navLinks = [
-  // { label: "Inicio", href: "/" },
-  // { label: "Zebra", href: "/zebra.html" },
+  { label: "Inicio", href: "/" },
   { label: "Productos", href: "/productos" },
   { label: "Proyectos", href: "/proyectos" },
   { label: "Nosotros", href: "/about" },
@@ -28,7 +27,7 @@ const isActive = (href: string) => {
       <!-- Logo -->
       <LogoC />
 
-      <ul class="hidden md:flex items-center gap-8 list-none m-0 p-0">
+      <ul class="hidden lg:flex items-center gap-7 xl:gap-8 list-none m-0 p-0">
         {
           navLinks.map((link) => {
             const active = isActive(link.href);
@@ -50,7 +49,7 @@ const isActive = (href: string) => {
       </ul>
 
       <!-- Right actions -->
-      <div class="hidden md:flex items-center gap-3">
+      <div class="hidden lg:flex items-center gap-3">
         <ThemeToggle />
         <CartButton client:idle />
         <a
@@ -62,7 +61,7 @@ const isActive = (href: string) => {
       </div>
 
       <!-- Mobile actions: cart + hamburger -->
-      <div class="flex md:hidden items-center gap-1">
+      <div class="flex lg:hidden items-center gap-1">
         <CartButton client:idle />
         <button
           id="mobile-menu-btn"
@@ -87,7 +86,7 @@ const isActive = (href: string) => {
   <!-- Mobile menu panel -->
   <div
     id="mobile-menu"
-    class="md:hidden max-h-0 overflow-hidden transition-all duration-500 ease-in-out bg-primary/95 backdrop-blur-md border-t border-white/10"
+    class="lg:hidden max-h-0 overflow-hidden transition-all duration-500 ease-in-out bg-primary/95 backdrop-blur-md border-t border-white/10"
   >
     <div class="container-lg py-6 flex flex-col gap-4">
       {

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { cartStore } from "./cart-store";
 import { useCartItems, usePanelOpen } from "./use-cart";
+import BrandFallback from "../shared/BrandFallback";
 
 export default function CartPanel() {
   const items = useCartItems();
@@ -94,7 +95,7 @@ export default function CartPanel() {
                       <a
                         href={`/productos/${item.slug}`}
                         onClick={() => cartStore.closePanel()}
-                        className="block w-20 h-20 rounded-lg overflow-hidden bg-line shrink-0"
+                        className="block w-20 h-20 rounded-lg overflow-hidden bg-white border border-line shrink-0"
                       >
                         {item.imagen ? (
                           <img
@@ -103,7 +104,7 @@ export default function CartPanel() {
                             className="w-full h-full object-cover"
                           />
                         ) : (
-                          <div className="w-full h-full" />
+                          <BrandFallback marca={item.marca} size="sm" />
                         )}
                       </a>
                       <div className="flex-1 min-w-0 flex flex-col gap-1">

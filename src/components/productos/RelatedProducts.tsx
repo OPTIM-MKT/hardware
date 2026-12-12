@@ -1,5 +1,6 @@
 import { cartStore } from "../cart/cart-store";
 import { toast } from "sonner";
+import BrandFallback from "../shared/BrandFallback";
 
 export interface RelatedProduct {
   slug: string;
@@ -91,9 +92,7 @@ function RelatedCard({ product }: { product: RelatedProduct }) {
       className="group bento-card flex flex-col gap-4 p-4 hover:border-primary/30 transition-all"
     >
       <div
-        className={`aspect-4/3 rounded-xl overflow-hidden ${
-          product.imagen ? "bg-white" : "bg-line/60"
-        }`}
+        className="aspect-4/3 rounded-xl overflow-hidden bg-white"
       >
         {product.imagen ? (
           <img
@@ -103,7 +102,9 @@ function RelatedCard({ product }: { product: RelatedProduct }) {
             decoding="async"
             className="w-full h-full object-contain p-4 group-hover:scale-[1.03] transition-transform duration-500 ease-out motion-reduce:transform-none"
           />
-        ) : null}
+        ) : (
+          <BrandFallback marca={product.marca} />
+        )}
       </div>
       <div className="flex flex-col gap-1 flex-1">
         <p className="text-[10px] font-semibold uppercase tracking-widest text-muted">

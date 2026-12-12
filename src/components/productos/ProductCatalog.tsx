@@ -15,6 +15,7 @@ import {
   SECTION_QUERY_PARAM,
 } from "../../constants/product-sections";
 import { CATALOG_JSON_URL, CATALOG_PAGE_SIZE } from "./catalog-data";
+import BrandFallback from "../shared/BrandFallback";
 
 export interface CatalogProduct {
   slug: string;
@@ -1039,30 +1040,19 @@ function Pagination({
 /* Tarjetas                                                                    */
 /* -------------------------------------------------------------------------- */
 
-function ProductImage({ src, alt }: { src?: string; alt: string }) {
+function ProductImage({
+  src,
+  alt,
+  marca,
+}: {
+  src?: string;
+  alt: string;
+  marca: string;
+}) {
   const [failed, setFailed] = useState(false);
 
-  if (!src || failed) {
-    return (
-      <div className="w-full h-full flex items-center justify-center text-muted/60">
-        <svg
-          className="w-12 h-12"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.25}
-          viewBox="0 0 24 24"
-          aria-hidden
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="m21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"
-          />
-        </svg>
-        <span className="sr-only">Imagen no disponible</span>
-      </div>
-    );
-  }
+  // Sin foto (o la foto no cargó): logo de la marca.
+  if (!src || failed) return <BrandFallback marca={marca} />;
 
   return (
     <img
@@ -1112,11 +1102,13 @@ const ProductCard = memo(function ProductCard({
       className="group bento-card flex flex-col gap-4 p-5 hover:border-primary/30 transition-all active:scale-[0.99] motion-reduce:transform-none"
     >
       <div
-        className={`aspect-4/3 rounded-xl overflow-hidden relative ${
-          product.imagen ? "bg-white" : "bg-line/60"
-        }`}
+        className="aspect-4/3 rounded-xl overflow-hidden relative bg-white"
       >
-        <ProductImage src={product.imagen} alt={product.nombre} />
+        <ProductImage
+          src={product.imagen}
+          alt={product.nombre}
+          marca={product.marca}
+        />
         <div className="absolute top-3 left-3 flex flex-col items-start gap-1.5">
           {product.nuevo && (
             <span className="text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-accent text-primary">

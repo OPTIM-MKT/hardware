@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import BrandFallback from "../shared/BrandFallback.astro";
 
 interface Props {
   slug: string;
@@ -20,17 +21,19 @@ const { slug, nombre, marca, categoria, descripcion, imagen, badge } =
   href={`/productos/${slug}`}
   class="group bento-card flex h-full flex-col gap-3 p-4! hover:border-primary/30 active:scale-[0.98] motion-reduce:transform-none"
 >
-  <div class="aspect-[4/3] rounded-xl overflow-hidden bg-line relative">
+  <div class="aspect-[4/3] rounded-xl overflow-hidden bg-white relative">
     {
-      imagen && (
+      imagen ? (
         <Image
           src={imagen}
           alt={nombre}
           width={480}
           height={360}
-          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 motion-reduce:transform-none"
+          class="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500 motion-reduce:transform-none"
           loading="lazy"
         />
+      ) : (
+        <BrandFallback marca={marca} />
       )
     }
     {

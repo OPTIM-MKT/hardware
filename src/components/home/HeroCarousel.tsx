@@ -66,9 +66,13 @@ export default function HeroCarousel({ images }: { images?: string[] }) {
   const swiperRef = useRef<SwiperClass | null>(null);
 
   return (
+    // Panel de 2/3 en la fila de entrada (ver pages/index.astro). Es un
+    // contenedor de consulta: tipografía y espaciado responden al ancho del
+    // panel, no al del viewport, porque en desktop comparte fila con Marcas.
     <section
-      className="relative w-full"
-      style={{ height: "100svh", minHeight: "600px" }}
+      aria-roledescription="carrusel"
+      aria-label="Hard-Ware"
+      className="@container relative isolate w-full overflow-hidden rounded-[1.25rem] bg-primary h-[min(78svh,680px)] min-h-[500px] lg:h-full lg:min-h-0"
     >
       <Swiper
         modules={[Autoplay, EffectFade]}
@@ -101,13 +105,14 @@ export default function HeroCarousel({ images }: { images?: string[] }) {
 
             {/* Glowing circle accent – keep for depth */}
             <div
-              className="absolute top-1/4 right-[15%] w-80 h-80 rounded-full blur-3xl opacity-15 pointer-events-none"
+              className="absolute top-1/4 right-[15%] w-[45cqi] max-w-80 aspect-square rounded-full blur-3xl opacity-15 pointer-events-none"
               style={{ background: "#fab702" }}
             />
 
             {/* Content */}
-            <div className="relative z-10 container-lg h-full flex items-end pb-36 md:items-center md:pb-0">
-              <div className="max-w-2xl">
+            {/* Content: ocupa el área sobre la barra de stats */}
+            <div className="absolute inset-x-0 top-0 bottom-16 @2xl:bottom-20 z-10 flex items-end pb-14 px-5 @md:px-8 @2xl:items-center @2xl:pb-0 @2xl:pl-10 @2xl:pr-24 @4xl:pl-14">
+              <div className="max-w-xl">
                 {/* Tag */}
                 <AnimatePresence mode="wait">
                   {activeIndex === i && (
@@ -117,13 +122,13 @@ export default function HeroCarousel({ images }: { images?: string[] }) {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ duration: 0.5, delay: 0.1 }}
-                      className="inline-flex items-center gap-2 mb-3 md:mb-6 px-3 md:px-4 py-1 md:py-1.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm"
+                      className="inline-flex items-center gap-2 mb-3 @2xl:mb-5 px-3 py-1 @2xl:px-3.5 @2xl:py-1.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm"
                     >
                       <span
                         className="w-1.5 h-1.5 rounded-full animate-pulse"
                         style={{ background: slide.accent }}
                       />
-                      <span className="text-[10px] md:text-xs font-semibold tracking-widest uppercase text-white/80">
+                      <span className="text-[10px] @2xl:text-[11px] font-semibold tracking-widest uppercase text-white/85">
                         {slide.tag}
                       </span>
                     </motion.div>
@@ -139,8 +144,8 @@ export default function HeroCarousel({ images }: { images?: string[] }) {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -20 }}
                       transition={{ duration: 0.6, delay: 0.2 }}
-                      className="text-white font-extrabold leading-[1.08] mb-2 md:mb-4 whitespace-pre-line"
-                      style={{ fontSize: "clamp(1.35rem, 4vw, 3.5rem)" }}
+                      className="text-white font-extrabold leading-[1.06] tracking-[-0.02em] mb-2 @2xl:mb-3 whitespace-pre-line"
+                      style={{ fontSize: "clamp(1.5rem, 5.6cqi, 3.25rem)" }}
                     >
                       {slide.title}
                     </motion.h1>
@@ -156,7 +161,7 @@ export default function HeroCarousel({ images }: { images?: string[] }) {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.5, delay: 0.35 }}
-                      className="text-[11px] md:text-sm font-semibold uppercase tracking-widest mb-2 md:mb-4"
+                      className="text-[10px] @md:text-[11px] @3xl:text-xs font-semibold uppercase tracking-widest mb-3 @2xl:mb-3"
                       style={{ color: slide.accent }}
                     >
                       {slide.subtitle}
@@ -173,7 +178,7 @@ export default function HeroCarousel({ images }: { images?: string[] }) {
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.5, delay: 0.45 }}
-                      className="text-white/70 text-sm md:text-base leading-relaxed mb-4 md:mb-8 max-w-lg hidden md:block"
+                      className="text-white/75 text-sm @4xl:text-[0.9375rem] leading-relaxed mb-6 max-w-md hidden @2xl:block"
                     >
                       {slide.description}
                     </motion.p>
@@ -189,11 +194,11 @@ export default function HeroCarousel({ images }: { images?: string[] }) {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.5, delay: 0.55 }}
-                      className="flex flex-wrap gap-2 md:gap-4"
+                      className="flex flex-wrap gap-2 @2xl:gap-3"
                     >
                       <a
                         href={slide.ctaHref}
-                        className="inline-flex items-center cursor-pointer gap-2 px-5 py-2.5 md:px-7 md:py-3.5 rounded-full font-semibold text-xs md:text-sm tracking-wide transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+                        className="inline-flex items-center cursor-pointer gap-2 px-5 py-2.5 @3xl:px-6 @3xl:py-3 rounded-full font-semibold text-xs @3xl:text-sm tracking-wide transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transform-none"
                         style={{
                           background: slide.accent,
                           color: "#013383",
@@ -216,7 +221,7 @@ export default function HeroCarousel({ images }: { images?: string[] }) {
                       </a>
                       <a
                         href={slide.cta2Href}
-                        className="inline-flex cursor-pointer items-center gap-2 px-5 py-2.5 md:px-7 md:py-3.5 rounded-full font-semibold text-xs md:text-sm tracking-wide text-white border border-white/30 hover:border-white/60 hover:bg-white/10 transition-all duration-300"
+                        className="inline-flex cursor-pointer items-center gap-2 px-5 py-2.5 @3xl:px-6 @3xl:py-3 rounded-full font-semibold text-xs @3xl:text-sm tracking-wide text-white border border-white/30 hover:border-white/60 hover:bg-white/10 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                       >
                         {slide.cta2}
                       </a>
@@ -232,7 +237,7 @@ export default function HeroCarousel({ images }: { images?: string[] }) {
       {/* ─── Vertical side navigator (right edge, centered) ─── */}
       <nav
         aria-label="Slides"
-        className="absolute right-6 md:right-10 top-1/2 -translate-y-1/2 z-30 hidden md:flex flex-col items-end gap-2"
+        className="absolute right-4 @4xl:right-6 top-[calc(50%-2.5rem)] -translate-y-1/2 z-30 hidden @2xl:flex flex-col items-end gap-2"
       >
         {slides.map((slide, i) => {
           const isActive = activeIndex === i;
@@ -249,7 +254,7 @@ export default function HeroCarousel({ images }: { images?: string[] }) {
                   que nunca se recorte; entra desde la barra hacia la izquierda. */}
               <span
                 aria-hidden
-                className="absolute right-full mr-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-white bg-primary/60 backdrop-blur-md border border-white/15 shadow-[0_4px_16px_rgba(1,20,60,0.35)] transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-opacity"
+                className="hidden @5xl:block absolute right-full mr-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-white bg-primary/60 backdrop-blur-md border border-white/15 shadow-[0_4px_16px_rgba(1,20,60,0.35)] transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-opacity"
                 style={{
                   opacity: isActive ? 1 : 0,
                   transform: isActive ? "translateX(0)" : "translateX(8px)",
@@ -300,9 +305,9 @@ export default function HeroCarousel({ images }: { images?: string[] }) {
       {/* ─── Indicador en móvil: barras horizontales sobre la barra de stats ─── */}
       <nav
         aria-label="Slides"
-        className="absolute left-0 right-0 bottom-[4.25rem] z-30 md:hidden"
+        className="absolute left-0 right-0 bottom-16 z-30 @2xl:hidden"
       >
-        <div className="container-lg flex gap-0.5 -ml-2.5">
+        <div className="flex gap-0.5 px-5 @md:px-8 -ml-2.5">
           {slides.map((slide, i) => {
             const isActive = activeIndex === i;
             return (
@@ -346,7 +351,7 @@ export default function HeroCarousel({ images }: { images?: string[] }) {
           backdropFilter: "blur(12px)",
         }}
       >
-        <div className="container-lg">
+        <div className="px-2 @2xl:px-4">
           <div className="grid grid-cols-4 divide-x divide-white/10">
             {stats.map((stat, i) => (
               <motion.div
@@ -354,15 +359,15 @@ export default function HeroCarousel({ images }: { images?: string[] }) {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.8 + i * 0.1, duration: 0.5 }}
-                className="flex flex-col items-center py-2.5 px-2 md:py-5 md:px-4"
+                className="flex flex-col items-center justify-center h-16 @2xl:h-20 px-1.5 @2xl:px-3"
               >
                 <span
-                  className="text-base md:text-3xl font-extrabold"
+                  className="text-base @2xl:text-2xl @4xl:text-[1.75rem] font-extrabold leading-none tabular-nums"
                   style={{ color: "#fab702" }}
                 >
                   {stat.value}
                 </span>
-                <span className="text-[9px] md:text-xs text-white/50 mt-0.5 md:mt-1 text-center tracking-wide">
+                <span className="text-[9px] @md:text-[10px] @2xl:text-[11px] text-white/70 mt-1 @2xl:mt-1.5 text-center leading-tight tracking-wide">
                   {stat.label}
                 </span>
               </motion.div>

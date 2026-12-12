@@ -5,6 +5,9 @@ import Layout from "../../layouts/Layout.astro";
 const posts = (await getCollection("blogs")).sort(
   (a, b) => b.data.fecha.getTime() - a.data.fecha.getTime(),
 );
+/** Fotos de producto (fondo blanco): se muestran completas, sin recorte. */
+const isProductShot = (src?: string) => !!src?.startsWith("/images/productos/");
+
 const dateFormatter = new Intl.DateTimeFormat("es-MX", {
   day: "numeric",
   month: "long",
@@ -55,12 +58,12 @@ const dateFormatter = new Intl.DateTimeFormat("es-MX", {
                 href={`/proyectos/${post.id}`}
                 class="group bento-card flex flex-col gap-4 p-5 hover:border-primary/30 transition-all"
               >
-                <div class="aspect-video rounded-xl overflow-hidden bg-line">
+                <div class:list={["aspect-video rounded-xl overflow-hidden", isProductShot(post.data.portada) ? "bg-white" : "bg-line"]}>
                   {post.data.portada && (
                     <img
                       src={post.data.portada}
                       alt={post.data.titulo}
-                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      class:list={["w-full h-full group-hover:scale-105 transition-transform duration-500 motion-reduce:transform-none", isProductShot(post.data.portada) ? "object-contain p-6" : "object-cover"]}
                       loading="lazy"
                     />
                   )}

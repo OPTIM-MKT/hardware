@@ -13,6 +13,9 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const { data } = post;
 
+/** Fotos de producto (fondo blanco): se muestran completas, sin recorte. */
+const isProductShot = (src?: string) => !!src?.startsWith("/images/productos/");
+
 const dateFormatter = new Intl.DateTimeFormat("es-MX", {
   day: "numeric",
   month: "long",
@@ -67,11 +70,11 @@ const related = all
 
       {
         data.portada && (
-          <div class="rounded-2xl overflow-hidden mb-10 bg-line aspect-video">
+          <div class:list={["rounded-2xl overflow-hidden mb-10 aspect-video", isProductShot(data.portada) ? "bg-white border border-line" : "bg-line"]}>
             <img
               src={data.portada}
               alt={data.titulo}
-              class="w-full h-full object-cover"
+              class:list={["w-full h-full", isProductShot(data.portada) ? "object-contain p-8" : "object-cover"]}
             />
           </div>
         )
@@ -96,13 +99,13 @@ const related = all
                 href={`/proyectos/${p.id}`}
                 class="group bento-card flex flex-col gap-3 p-5 hover:border-primary/30 transition-all"
               >
-                <div class="aspect-video rounded-xl overflow-hidden bg-line">
+                <div class:list={["aspect-video rounded-xl overflow-hidden", isProductShot(p.data.portada) ? "bg-white" : "bg-line"]}>
                   {p.data.portada && (
                     <img
                       src={p.data.portada}
                       alt={p.data.titulo}
                       loading="lazy"
-                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      class:list={["w-full h-full group-hover:scale-105 transition-transform duration-500 motion-reduce:transform-none", isProductShot(p.data.portada) ? "object-contain p-6" : "object-cover"]}
                     />
                   )}
                 </div>
